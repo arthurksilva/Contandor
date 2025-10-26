@@ -1,0 +1,210 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Contador de Questões</title>
+    <style>
+        body {
+            font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            flex-direction: column;
+            min-height: 100vh;
+            background-color: #f4f7f6;
+            color: #333;
+            margin: 0;
+        }
+        .container {
+            width: 90%;
+            max-width: 600px;
+            background-color: #ffffff;
+            padding: 25px;
+            border-radius: 12px;
+            box-shadow: 0 6px 15px rgba(0, 0, 0, 0.1);
+            text-align: center;
+        }
+        h1 {
+            color: #2c3e50;
+            margin-top: 0;
+        }
+        .input-group {
+            margin-bottom: 25px;
+        }
+        .input-group label {
+            display: block;
+            margin-bottom: 8px;
+            font-weight: 600;
+            color: #555;
+        }
+        .input-group input {
+            width: 95%;
+            padding: 10px;
+            font-size: 1rem;
+            border: 2px solid #ddd;
+            border-radius: 6px;
+        }
+        .counters {
+            display: flex;
+            justify-content: space-around;
+            gap: 20px;
+            margin-bottom: 25px;
+        }
+        .counter-box {
+            flex-basis: 45%;
+            padding: 20px;
+            border-radius: 10px;
+        }
+        .counter-box h2 {
+            margin-top: 0;
+            margin-bottom: 15px;
+        }
+        .count-display {
+            font-size: 4rem;
+            font-weight: 700;
+            line-height: 1;
+            margin-bottom: 20px;
+        }
+        .button-group {
+            display: flex;
+            gap: 10px;
+            justify-content: center;
+        }
+        .btn {
+            padding: 12px 18px;
+            font-size: 1rem;
+            font-weight: 600;
+            border: none;
+            border-radius: 6px;
+            cursor: pointer;
+            transition: all 0.2s ease;
+            color: white;
+        }
+        .btn:active {
+            transform: translateY(2px);
+        }
+
+        /* Contador "Certas" */
+        .certo {
+            background-color: #e6f9f0;
+            border: 2px solid #50c878;
+        }
+        .certo h2 {
+            color: #1e854a;
+        }
+        .certo .count-display {
+            color: #28a745;
+        }
+        .btn-certo {
+            background-color: #28a745;
+        }
+        .btn-certo:hover {
+            background-color: #218838;
+        }
+
+        /* Contador "Erradas" */
+        .errado {
+            background-color: #fff0f1;
+            border: 2px solid #e57373;
+        }
+        .errado h2 {
+            color: #c62828;
+        }
+        .errado .count-display {
+            color: #dc3545;
+        }
+        .btn-errado {
+            background-color: #dc3545;
+        }
+        .btn-errado:hover {
+            background-color: #c82333;
+        }
+
+        /* Botão Zerar */
+        .btn-zerar {
+            background-color: #6c757d;
+            margin-top: 15px;
+        }
+        .btn-zerar:hover {
+            background-color: #5a6268;
+        }
+    </style>
+</head>
+<body>
+
+    <div class="container">
+        <h1>Contador de Questões</h1>
+        
+        <div class="input-group">
+            <label for="materia-nome">Nome (Matéria, Prova, Simulado):</label>
+            <input type="text" id="materia-nome"> 
+        </div>
+
+        <div class="counters">
+            <div class="counter-box certo">
+                <h2>Certas</h2>
+                <div id="contagem-certas" class="count-display">0</div>
+                <div class="button-group">
+                    <button class="btn btn-certo" onclick="incrementar('certas')">+1</button>
+                    <button class="btn btn-certo" onclick="decrementar('certas')">-1</button>
+                </div>
+            </div>
+
+            <div class="counter-box errado">
+                <h2>Erradas</h2>
+                <div id="contagem-erradas" class="count-display">0</div>
+                <div class="button-group">
+                    <button class="btn btn-errado" onclick="incrementar('erradas')">+1</button>
+                    <button class="btn btn-errado" onclick="decrementar('erradas')">-1</button>
+                </div>
+            </div>
+        </div>
+        
+        <button class="btn btn-zerar" onclick="zerarTudo()">Zerar Contadores</button>
+    </div>
+
+    <script>
+        // Inicializa as contagens
+        let certas = 0;
+        let erradas = 0;
+
+        // Pega os elementos do HTML onde os números serão exibidos
+        const displayCertas = document.getElementById('contagem-certas');
+        const displayErradas = document.getElementById('contagem-erradas');
+
+        // Função para incrementar (adicionar +1)
+        function incrementar(tipo) {
+            if (tipo === 'certas') {
+                certas++;
+                displayCertas.textContent = certas;
+            } else if (tipo === 'erradas') {
+                erradas++;
+                displayErradas.textContent = erradas;
+            }
+        }
+
+        // Função para decrementar (subtrair 1)
+        function decrementar(tipo) {
+            if (tipo === 'certas' && certas > 0) {
+                certas--;
+                displayCertas.textContent = certas;
+            } else if (tipo === 'erradas' && erradas > 0) {
+                erradas--;
+                displayErradas.textContent = erradas;
+            }
+        }
+
+        // Função para zerar os dois contadores
+        function zerarTudo() {
+            certas = 0;
+            erradas = 0;
+            displayCertas.textContent = certas;
+            displayErradas.textContent = erradas;
+            // Opcional: também limpa o campo de nome
+            // document.getElementById('materia-nome').value = ""; 
+        }
+    </script>
+
+</body>
+</html>
